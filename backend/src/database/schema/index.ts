@@ -1,5 +1,5 @@
 import { posts } from './posts.schema';
-import * as auth from './auth';
+import * as auth from './auth.schema';
 
 export const schema = {
   posts,

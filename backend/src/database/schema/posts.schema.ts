@@ -1,6 +1,6 @@
 import { pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
-import { user } from './auth';
+import { user } from './auth.schema';
 
 export const posts = pgTable('posts', {
   id: uuid()

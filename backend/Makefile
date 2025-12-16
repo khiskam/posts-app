@@ -1,5 +1,5 @@
 auth-generate:
-	npx @better-auth/cli generate --config src/lib/auth/auth.ts --output src/database/schema
+	npx @better-auth/cli generate --config src/lib/auth/auth.ts --output src/database/schema/auth.schema.ts
 
 drizzle-generate:
 	npx drizzle-kit generate
@@ -10,5 +10,5 @@ drizzle-migrate:
 install:
 	yarn --frozen-lockfile
 
-hello:
-	echo 'hello'
+docker-compose-db-up:
+	docker compose --env-file .env.local up -d db

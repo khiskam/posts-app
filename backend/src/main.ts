@@ -8,6 +8,8 @@ async function bootstrap() {
     bodyParser: false,
   });
 
+  app.enableCors();
+
   const config = new DocumentBuilder()
     .setTitle('Posts Application')
     .setDescription('Posts Application API Documentation')
