@@ -7,6 +7,7 @@ export const environmentVariablesSchema = zod.object({
   POSTGRES_DB: zod.string().min(1),
   POSTGRES_HOST: zod.string().min(1),
   POSTGRES_PORT: zod.string().min(1),
+  CLIENT_ORIGINS: zod.string().min(1),
 });
 
 export type EnvironmentVariables = zod.infer<typeof environmentVariablesSchema>;

@@ -8,7 +8,14 @@ async function bootstrap() {
     bodyParser: false,
   });
 
-  app.enableCors();
+  const apiConfigService = app.get(ApiConfigService);
+
+  app.enableCors({
+    origin: apiConfigService.getClientOrigins(),
+    methods: 'GET,POST,PUT,DELETE',
+    credentials: true,
+    allowedHeaders: 'Content-Type, Authorization',
+  });
 
   const config = new DocumentBuilder()
     .setTitle('Posts Application')
@@ -20,7 +27,6 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('swagger', app, documentFactory);
 
-  const apiConfigService = app.get(ApiConfigService);
   const port = apiConfigService.appPort;
 
   await app.listen(port, () => {

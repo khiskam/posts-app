@@ -19,4 +19,8 @@ export class ApiConfigService {
 
     return `postgresql://${user}:${password}@${host}:${port}/${dbName}`;
   }
+
+  getClientOrigins(): string {
+    return this.configService.get('CLIENT_ORIGINS') || '';
+  }
 }
