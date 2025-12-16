@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/button"
 import { zodResolver } from '@hookform/resolvers/zod';
 import { signinSchema, type SigninSchema } from "../../lib/validation"
 import { FormError } from "../../components/layout/form-error";
+import { useSignin } from "../../api/query/use-signin";
 
 export const Signin = () => {
   const form = useForm<SigninSchema>({
@@ -14,8 +15,10 @@ export const Signin = () => {
 
   const { handleSubmit, control } = form;
 
-  const handleForm = (data: SigninSchema) => {
-    console.log(data);
+  const { mutateAsync: signin } = useSignin()
+
+  const handleForm = async (data: SigninSchema) => {
+    await signin(data);
   }
 
   return (

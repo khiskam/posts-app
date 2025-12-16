@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/button"
 import { FormError } from "../../components/layout/form-error"
 import { signupSchema, type SignupSchema } from "../../lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useSignup } from "../../api/query/use-signup"
 
 export const Signup = () => {
   const form = useForm<SignupSchema>({
@@ -14,8 +15,10 @@ export const Signup = () => {
 
   const { handleSubmit, control } = form;
 
-  const handleForm = (data: SignupSchema) => {
-    console.log(data);
+  const { mutateAsync: signup } = useSignup()
+
+  const handleForm = async ({ email, password, firstName }: SignupSchema) => {
+    await signup({ email, password, name: firstName })
   }
 
   return (
