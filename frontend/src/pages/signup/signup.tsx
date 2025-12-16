@@ -3,29 +3,48 @@ import { Form, FormControl, FormField, FormItem, FormLabel } from "../../compone
 import { Input } from "../../components/ui/input"
 import { Button } from "../../components/ui/button"
 import { FormError } from "../../components/layout/form-error"
-import { authSchema, type AuthSchema } from "../../lib/validation"
+import { signupSchema, type SignupSchema } from "../../lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 export const Signup = () => {
-  const form = useForm<AuthSchema>({
-    resolver: zodResolver(authSchema),
-    defaultValues: { email: '', password: '' },
+  const form = useForm<SignupSchema>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: { email: '', password: '', firstName: '' },
   });
 
   const { handleSubmit, control } = form;
 
-  const handleForm = (data: AuthSchema) => {
+  const handleForm = (data: SignupSchema) => {
     console.log(data);
   }
 
   return (
     <div className="flex items-center justify-center min-h-screen">
       <div className="border rounded-lg p-6 w-96">
-        <h2 className="font-semibold text-xl mb-6">
-          Регистрация
-        </h2>
+        <div className="text-center grid mb-6">
+          <h2 className="font-semibold text-xl">
+            Get started
+          </h2>
+          <span className="text-sm text-gray-500">
+            Create a new account
+          </span>
+        </div>
         <Form {...form}>
           <form className="grid gap-3" onSubmit={handleSubmit(handleForm)}>
+            <FormField
+              control={control}
+              name="firstName"
+              render={({ field, fieldState }) => (
+                <FormItem>
+                  <FormLabel>
+                    First name
+                  </FormLabel>
+                  <FormControl>
+                    <Input placeholder="John" {...field} />
+                  </FormControl>
+                  <FormError error={fieldState.error} />
+                </FormItem>
+              )} />
             <FormField
               control={control}
               name="email"
@@ -35,7 +54,7 @@ export const Signup = () => {
                     Email
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="Email" {...field} />
+                    <Input placeholder="you@example.com" {...field} />
                   </FormControl>
                   <FormError error={fieldState.error} />
                 </FormItem>
@@ -46,16 +65,16 @@ export const Signup = () => {
               render={({ field, fieldState }) => (
                 <FormItem>
                   <FormLabel>
-                    Пароль
+                    Password
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder="Пароль" {...field} type="password" />
+                    <Input placeholder="••••••••" {...field} type="password" />
                   </FormControl>
                   <FormError error={fieldState.error} />
                 </FormItem>
               )} />
-            <Button className="mt-3">
-              Зарегистироваться
+            <Button className="mt-3 cursor-pointer">
+              Sign up
             </Button>
           </form>
         </Form>

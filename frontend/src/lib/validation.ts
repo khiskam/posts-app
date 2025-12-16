@@ -1,10 +1,18 @@
 import * as zod from 'zod';
 
-export const authSchema = zod.object({
-  email: zod.email({error: "Введите email"}),
+export const signupSchema = zod.object({
+  email: zod.email("Email format is incorrect"),
+  firstName: zod.string().min(1, "First name is required"),
   password: zod.string()
-  .min(1, {error: "Пароль обязателен"})
-  .min(6, {error: "Минимальная длина пароля 1"})
+    .min(1, "Password is required")
+    .min(6, "Minimum length of password must be 6 characters")
 })
 
-export type AuthSchema = zod.infer<typeof authSchema>;
+export type SignupSchema = zod.infer<typeof signupSchema>;
+
+export const signinSchema = zod.object({
+  email: zod.email("Email format is incorrect"),
+  password: zod.string().min(1, "Password is required")
+})
+
+export type SigninSchema = zod.infer<typeof signinSchema>;
