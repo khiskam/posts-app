@@ -1,14 +1,14 @@
 # Posts App
 
-Эксперимент с авторизацией и API для публикаций. Серверная часть написана на NestJS, хранит данные в PostgreSQL через Drizzle и использует Better Auth для входа по почте и паролю. Во фронтенде на React есть формы регистрации и входа, а список и карточка публикации пока показывают статические данные.
+An experiment with authentication and a posts API. The NestJS backend stores data in PostgreSQL through Drizzle and uses Better Auth for email and password sign-in. The React frontend has registration and sign-in forms. The post list and detail view currently display static data.
 
-## Запуск локально
+## Run locally
 
-Понадобятся Node.js 24, Yarn Classic и Docker Compose. Если PostgreSQL уже запущен, можно использовать отдельную локальную базу вместо контейнера.
+You need Node.js 24, Yarn Classic, and Docker Compose. If PostgreSQL is already running, you can use a separate local database instead of the container.
 
 ### Backend
 
-В папке `backend` создайте файл `.env.local`:
+Create a `.env.local` file in the `backend` directory.
 
 ```dotenv
 PORT=3000
@@ -21,9 +21,9 @@ CLIENT_ORIGINS=http://localhost:5173
 BETTER_AUTH_URL=http://localhost:3000
 ```
 
-Добавьте `BETTER_AUTH_SECRET` со своим случайным значением. Его можно сгенерировать командой `openssl rand -base64 32`.
+Set `BETTER_AUTH_SECRET` to a random value generated with `openssl rand -base64 32`.
 
-Из папки `backend` запустите PostgreSQL, примените миграции и запустите API:
+From the `backend` directory, start PostgreSQL, apply the migrations, and start the API.
 
 ```sh
 docker compose --env-file .env.local up -d db
@@ -32,21 +32,21 @@ yarn drizzle-kit migrate
 yarn start:dev
 ```
 
-Swagger доступен по адресу [http://localhost:3000/swagger](http://localhost:3000/swagger).
+Swagger is available at [http://localhost:3000/swagger](http://localhost:3000/swagger).
 
 ### Frontend
 
-В папке `frontend` создайте файл `.env.local`:
+Create a `.env.local` file in the `frontend` directory.
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:3000
 ```
 
-Затем запустите интерфейс:
+Install the frontend dependencies and start the development server.
 
 ```sh
 yarn install --frozen-lockfile
 yarn dev
 ```
 
-Откройте [http://localhost:5173](http://localhost:5173).
+Open [http://localhost:5173](http://localhost:5173).
